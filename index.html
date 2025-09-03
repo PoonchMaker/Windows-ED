@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows ED</title>
+    <style>
+        body {
+    font-family: Tahoma, Verdana, sans-serif;
+}
+
+                * {
+            cursor: url('cursor.png'), auto !important;
+        }
+        a, button {
+            cursor: url('Pointer.png'), auto !important; 
+        }
+    </style>
+
+</head>
+<body background="Beach.png" style="background-size: cover;">
+
+    <img src="Taskbar.png" width="2880px" height="auto" style="position: absolute; margin-top: 1379px; margin-left: -10px;">
+
+    <div style="position: absolute; margin-top: 10px; margin-left: 10px;">
+        <img id="open" src="Html Maker.png" width="130px" height="auto" style="position: absolute; margin-top: 100px; margin-left: 100px;">
+        <p style="position: absolute; margin-top: 210px; margin-left: 120px; color:white; font-size:30px;">Code Maker.exe</p>
+    </div>
+
+    <div style="position: absolute; margin-top: 200px; margin-left: 10px;">
+        <img id="open1" src="TAKECAREOFDOG.png" width="130px" height="auto" style="position: absolute; margin-top: 100px; margin-left: 100px;">
+        <p style="position: absolute; margin-top: 210px; margin-left: 120px; color:white; font-size:30px; text-align: center;">TAKECAREOFDOG.exe</p>
+    </div>
+
+    <div id="window" style="position:absolute; top:100px; left:450px; display:none;">
+        <img id="close" src="Close.png" style="width:55px; height:auto; cursor:pointer; position:absolute; top:0; left:945px; z-index: 2;">
+        <img src="Window.png" width="1000px" height="auto" style="z-index: 1;">
+        <div id="titleBar" style="width:100%; height:30px; position:absolute; top:0; left:0; cursor:move;"></div>
+        <textarea id="noteText" style="position:absolute; top:20px; left:5px; width:985px; height:635px; resize:none;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html></textarea>
+        <button id="saveBtn" style="position:absolute; top:0px; left:10px; width:50px; height:auto;">Save</button>
+    </div>
+
+    <div id="window1" style="position:absolute; top:100px; left:450px; display:none;">
+        <img src="Window.png" width="1000px" height="auto" style="z-index: 1;">
+        <img id="close1" src="Close.png" style="width:55px; height:auto; cursor:pointer; position:absolute; top:0; left:945px; z-index: 2;">
+        <div id="titleBar1" style="width:100%; height:30px; position:absolute; top:0; left:0; cursor:move;"></div>
+        <img id="petImg" src="Take Care Of DOG/Idle.gif" width="500px" height="500px" style="position:absolute; top:100px; left:245px;">
+        <button id="Food" style="position:absolute; top:10px; left:10px;">Food</button>
+        <button id="Water" style="position:absolute; top:10px; left:80px;">Water</button>
+        <button id="Sleep" style="position:absolute; top:10px; left:150px;">Sleep</button>
+        <button id="Nothing" style="position:absolute; top:10px; left:220px;">Nothing</button>
+        <img src="Take Care Of DOG/BG.png" width="1000px" height="660" style="position: absolute; margin-top: 0px; margin-left: -1000px; z-index: -1;">
+    </div>
+
+    <p id="clock" style="color:white; position: absolute; margin-top: 1385px; margin-left: 2660px; font-size:25px;"></p>
+
+
+    <script>
+        document.getElementById("window").style.display = "none";
+        document.getElementById("window1").style.display = "none";
+
+        document.getElementById("close").addEventListener("click", function() {
+            document.getElementById("window").style.display = "none";
+        });
+        document.getElementById("open").addEventListener("click", function() {
+            document.getElementById("window").style.display = "block";
+        });
+
+        document.getElementById("close1").addEventListener("click", function() {
+            document.getElementById("window1").style.display = "none";
+        });
+        document.getElementById("open1").addEventListener("click", function() {
+            document.getElementById("window1").style.display = "block";
+        });
+
+        document.getElementById("saveBtn").addEventListener("click", function() {
+            let text = document.getElementById("noteText").value;
+            let blob = new Blob([text], { type: "text/plain" });
+            let link = document.createElement("a");
+            link.download = "YourThingIsNowMine.txt";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            URL.revokeObjectURL(link.href);
+        });
+
+        document.getElementById("Food").addEventListener("click", function() {
+            let img = document.getElementById("petImg");
+            img.src = "Take Care Of DOG/Eat.gif";
+        });
+
+                document.getElementById("Sleep").addEventListener("click", function() {
+            let img = document.getElementById("petImg");
+            img.src = "Take Care Of DOG/Sleep.gif";
+        });
+
+                        document.getElementById("Water").addEventListener("click", function() {
+            let img = document.getElementById("petImg");
+            img.src = "Take Care Of DOG/Drink.gif";
+        });
+
+                                document.getElementById("Nothing").addEventListener("click", function() {
+            let img = document.getElementById("petImg");
+            img.src = "Take Care Of DOG/Idle.gif";
+        });
+
+
+        function makeDraggable(dragItem, handle) {
+            let offsetX, offsetY;
+            handle.addEventListener("mousedown", function(e) {
+                offsetX = e.clientX - dragItem.offsetLeft;
+                offsetY = e.clientY - dragItem.offsetTop;
+                function move(e) {
+                    dragItem.style.left = (e.clientX - offsetX) + "px";
+                    dragItem.style.top = (e.clientY - offsetY) + "px";
+                }
+                function stop() {
+                    document.removeEventListener("mousemove", move);
+                    document.removeEventListener("mouseup", stop);
+                }
+                document.addEventListener("mousemove", move);
+                document.addEventListener("mouseup", stop);
+            });
+        }
+
+        makeDraggable(document.getElementById("window"), document.getElementById("titleBar"));
+        makeDraggable(document.getElementById("window1"), document.getElementById("titleBar1"));
+
+let whyImg = null;
+
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+
+    if (whyImg) {
+
+        whyImg.remove();
+        whyImg = null;
+    } else {
+    
+        whyImg = document.createElement("img");
+        whyImg.src = "Why.png";
+        whyImg.style.position = "absolute";
+        whyImg.style.left = e.clientX + "px";
+        whyImg.style.top = e.clientY + "px";
+        whyImg.style.zIndex = 1000;
+        document.body.appendChild(whyImg);
+    }
+});
+
+const clock = document.getElementById("clock");
+
+function updateTime() {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    clock.textContent = hours + ":" + minutes + ":" + seconds;
+}
+
+setInterval(updateTime, 1000);
+
+    </script>
+</body>
+</html>
